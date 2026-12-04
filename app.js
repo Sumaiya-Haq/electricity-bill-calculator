@@ -5,7 +5,7 @@
   const $=s=>document.querySelector(s), fmt=v=>new Intl.NumberFormat('en-BD',{maximumFractionDigits:2}).format(Number(v)||0), money=v=>'৳'+fmt(v), uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,7), monthNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}, monthName=m=>{if(!m)return '';const [y,x]=m.split('-');return new Intl.DateTimeFormat('en',{month:'long',year:'numeric'}).format(new Date(+y,+x-1,1))}, esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const makeBuilding=(name='My Building')=>({id:uid(),name,address:'',rateMode:'flat',unitRate:12,garbageRate:0,demandRate:42,meterRent:0,vat:5,flats:[]}), fresh=()=>({buildings:[],readings:{},charges:{},history:[],archived:[]}),starterFlats=()=>['Flat 101','Flat 102','Flat 201','Flat 202'].map(name=>({id:uid(),name,tenant:'',phone:'',rent:0,load:0,lifeline:false,archived:false}));
   function initial(){
-    try{const v=JSON.parse(localStorage.getItem(KEY));if(v){const data={...fresh(),...v};if(!data.buildings.length){const b=makeBuilding();b.flats=starterFlats();data.buildings=[b]}else if(!data.buildings.some(b=>b.flats?.length))data.buildings[0].flats=starterFlats();return data}}catch{}
+    try{const v=JSON.parse(localStorage.getItem(KEY));if(v){const data={...fresh(),...v};data.buildings.forEach(b=>{if(b.rateMode==='slab'&&n(b.unitRate)>0)b.rateMode='flat'});if(!data.buildings.length){const b=makeBuilding();b.flats=starterFlats();data.buildings=[b]}else if(!data.buildings.some(b=>b.flats?.length))data.buildings[0].flats=starterFlats();return data}}catch{}
     try{
       const old=JSON.parse(localStorage.getItem(OLD));
       if(old){

@@ -1,38 +1,46 @@
-# Alo — Flat Electricity Bill Calculator
+# Alo — Building Electricity Manager
 
-A simple Bengali-language web app for preparing monthly electricity bills for apartments and tenants in Bangladesh. It calculates meter units, estimates residential slab charges, adds configurable fees and VAT, saves monthly bill history, and lets you print or save each flat's bill as a PDF.
+A mobile-friendly, English-language tool for managing multiple rental buildings, flats, tenants, meter readings, rents and monthly electricity bills in Bangladesh.
 
 ## Live app
 
-[Open Alo Electricity Bill Calculator](https://sumaiya-haq.github.io/electricity-bill-calculator/)
+[Open Alo Electricity Bill Manager](https://sumaiya-haq.github.io/electricity-bill-calculator/)
 
-The first deployment may take a few minutes after GitHub Pages is enabled. If the link does not open yet, check the **Actions** tab for the Pages deployment, then refresh this page.
+## Features
 
-## Use the app
+- Create and manage multiple buildings. Select a building to see its flats, total monthly rent and calculated electricity bills.
+- Add or update flat numbers, tenant names, phone numbers, monthly rent, connected load and utility lifeline eligibility.
+- Enter previous and current meter readings; units are calculated automatically.
+- Choose progressive residential slab rates or enter a custom per-unit price for each building.
+- Configure demand charge, meter rent and VAT per building. Add monthly flat-specific extra charges such as generator or lift costs.
+- View and print tenant-specific electricity statements. Rent is shown separately from electricity payable.
+- Save monthly bills and compare them with earlier saved bills.
+- Archive buildings and flats without deleting them, then restore them from **Archived items**.
+- Download a JSON data backup and restore it in another browser or device.
+- Install as a home-screen app on supported phones. The interface adjusts to phone and desktop screens.
 
-1. Open the live app link above in a browser.
-2. Choose **Add flat** and enter the flat and tenant details. Mark the lifeline category only when the utility's bill classifies that connection as lifeline eligible.
-3. Select the billing month and enter the previous and current meter readings. The app calculates units automatically.
-4. Review the slab calculation, additional charges, and VAT. Update charge settings to match your utility bill and building's agreed method.
-5. Open the flat's bill to print it or choose **Save as PDF** in the browser. Save the month's bills to compare them with previous months.
-6. Export a JSON backup regularly. Import that backup on another browser or device when needed.
+## Getting started
 
-## Rates and charges
+1. Open the [live app](https://sumaiya-haq.github.io/electricity-bill-calculator/).
+2. Select **Add building**, enter its name, and choose the residential slab or custom per-unit pricing method. Enter the applicable demand charge, meter rent and VAT.
+3. Open the building and choose **Add flat**. Enter the flat number, tenant name and monthly rent.
+4. Select the billing month and enter each flat's previous and current meter readings. The app calculates usage and the electricity amount automatically.
+5. Choose **Add extra charge** to include a monthly flat-specific item such as generator or lift costs.
+6. Select **View bill** to review or print a tenant statement. Choose **Save bill** to add it to the history.
+7. Use **Download data backup** regularly. Choose **Restore backup** to restore data from a saved JSON file.
 
-Initial residential rates are set from the BERC retail tariff revision effective June 2026. Lifeline pricing applies only to eligible utility-classified connections for up to 50 units. The app's default rates and charge values are estimates: verify them against the latest BERC notice and your electricity provider's bill, then adjust them in Settings.
+## Rates and shared meters
 
-For a shared building meter without individual flat sub-meters, per-flat bills are estimates. Allocate common-area usage and charges according to the actual master bill and the agreement with tenants.
+Default progressive rates are estimates based on published Bangladesh residential rates. They may change. Verify the latest rates and applicable charges against the electricity provider's bill. Lifeline pricing is available only for utility-classified lifeline connections with usage within the applicable limit. A custom per-unit price can be set per building.
 
-## Privacy and storage
+For a shared master meter without individual sub-meters, per-flat calculations are estimates. Allocate common-area consumption and charges using the actual provider bill and your agreement with tenants.
 
-Flat details, readings, and bill history are saved in the browser's local storage on the device being used. They do not automatically sync to other phones or computers. Keep JSON backups in a safe place.
+## Data storage
 
-## Run locally
+Records are saved automatically in the browser storage on the device in use. The app does not upload tenant records to a server or automatically sync them across devices. Clearing browser data or changing devices can make the local copy unavailable, so download and keep JSON backups. Archived records remain in the app and are not permanently deleted. Restoring a backup replaces the records in the current browser after confirmation.
 
-Download or clone this repository and open `index.html` in a modern browser. To use installable PWA and offline features, serve it over HTTPS or a local web server.
+Existing records from the earlier Alo flat-billing app are migrated into a default building when the updated app is first opened in that browser.
 
-## Hosting
+## Run or host elsewhere
 
-This repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**. Each push to `main` will deploy the app to the live link above.
-
-The app is static and can also be hosted on Netlify, Vercel, or another static hosting provider without a build step.
+Open `index.html` locally, or publish the static files to GitHub Pages, Netlify, Vercel, or another static host. No build step is required. GitHub Pages deploys from the repository's Actions workflow.

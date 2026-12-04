@@ -1,38 +1,38 @@
-# আলো — ফ্ল্যাট বিদ্যুৎ বিল
+# Alo — Flat Electricity Bill Calculator
 
-বাংলাদেশের আবাসিক বিদ্যুতের স্ল্যাব ধরে ফ্ল্যাট/ভাড়াটিয়াভিত্তিক মাসিক বিল তৈরি, সংরক্ষণ ও তুলনা করার ছোট বাংলা ওয়েব অ্যাপ। কোনো সার্ভার বা অ্যাকাউন্ট লাগে না; তথ্য আপনার ব্যবহৃত ব্রাউজারের local storage-এ থাকে।
+A simple Bengali-language web app for preparing monthly electricity bills for apartments and tenants in Bangladesh. It calculates meter units, estimates residential slab charges, adds configurable fees and VAT, saves monthly bill history, and lets you print or save each flat's bill as a PDF.
 
-## চালানো
+## Live app
 
-`index.html` ব্রাউজারে খুললেই অ্যাপ চলে। ইনস্টলযোগ্য PWA সুবিধা পেতে GitHub Pages, Netlify, Vercel বা অন্য static hosting-এ ফাইলগুলো প্রকাশ করুন; লোকালহোস্ট বা HTTPS-এ পৃষ্ঠা খুলুন।
+[Open Alo Electricity Bill Calculator](https://sumaiya-haq.github.io/electricity-bill-calculator/)
 
-## ব্যবহার
+The first deployment may take a few minutes after GitHub Pages is enabled. If the link does not open yet, check the **Actions** tab for the Pages deployment, then refresh this page.
 
-1. `ফ্ল্যাট যোগ` থেকে ফ্ল্যাট, ভাড়াটিয়া ও (প্রযোজ্য হলে) অনুমোদিত লোড লিখুন।
-2. নির্বাচিত মাসের আগের ও বর্তমান মিটার রিডিং লিখুন। বর্তমান রিডিং থেকে আগের রিডিং বাদ দিয়ে ইউনিট বের হবে।
-3. তৈরি বিল খুলে প্রিন্ট করুন বা ব্রাউজারের `Save as PDF` ব্যবহার করুন। `এই মাসের বিল সংরক্ষণ করুন` চাপলে ওই মাসের হিসাব ইতিহাসে জমা হবে এবং পরের মাসের সঙ্গে তুলনা করা যাবে।
-4. সেটিংস থেকে মিটার ভাড়া, অন্যান্য মাসিক চার্জ, ডিমান্ড চার্জ, VAT ও প্রিপেইড রিবেট নিজের সংযোগের বিল অনুসারে বদলান। JSON ব্যাকআপ নিয়মিত ডাউনলোড করে রাখুন।
+## Use the app
 
-## প্রাথমিক আবাসিক স্ল্যাব
+1. Open the live app link above in a browser.
+2. Choose **Add flat** and enter the flat and tenant details. Mark the lifeline category only when the utility's bill classifies that connection as lifeline eligible.
+3. Select the billing month and enter the previous and current meter readings. The app calculates units automatically.
+4. Review the slab calculation, additional charges, and VAT. Update charge settings to match your utility bill and building's agreed method.
+5. Open the flat's bill to print it or choose **Save as PDF** in the browser. Save the month's bills to compare them with previous months.
+6. Export a JSON backup regularly. Import that backup on another browser or device when needed.
 
-| ব্যবহার | হার (৳/ইউনিট) |
-| --- | ---: |
-| লাইফলাইন: মোট ০–৫০ ইউনিট | ৪.৬৩ |
-| ০–৭৫ ইউনিট (৫০-এর বেশি ব্যবহার) | ৫.২৬ |
-| ৭৬–২০০ | ৮.৫০ |
-| ২০১–৩০০ | ৯.১০ |
-| ৩০১–৪০০ | ৯.৬২ |
-| ৪০১–৬০০ | ১৫.০১ |
-| ৬০০-এর বেশি | ১৭.৩৫ |
+## Rates and charges
 
-লাইফলাইন হার কেবল বিদ্যুৎ সংস্থার বিলে লাইফলাইন শ্রেণির যোগ্য গ্রাহকের ৫০ ইউনিট পর্যন্ত ব্যবহারে প্রযোজ্য। ফ্ল্যাটের তথ্য যোগ/সম্পাদনার সময় এই শ্রেণি চিহ্নিত করুন; সাধারণ আবাসিক গ্রাহকের প্রথম ধাপের হার ৳৫.২৬। ৫০ ইউনিটের বেশি হলে প্রগতিশীল স্ল্যাব প্রযোজ্য। এই হারগুলো জুন ২০২৬-এর BERC সংশোধিত খুচরা মূল্যহার ধরে শুরু করা হয়েছে। BERC-র সংশোধিত বিজ্ঞপ্তি দেখে এবং আপনার বিদ্যুৎ সরবরাহকারীর বিল মিলিয়ে স্ল্যাব, চার্জ ও VAT সেটিংস যাচাই করুন।
+Initial residential rates are set from the BERC retail tariff revision effective June 2026. Lifeline pricing applies only to eligible utility-classified connections for up to 50 units. The app's default rates and charge values are estimates: verify them against the latest BERC notice and your electricity provider's bill, then adjust them in Settings.
 
-## শেয়ার করা মিটার
+For a shared building meter without individual flat sub-meters, per-flat bills are estimates. Allocate common-area usage and charges according to the actual master bill and the agreement with tenants.
 
-প্রতিটি ফ্ল্যাটে স্বতন্ত্র সাবমিটার না থাকলে এই অ্যাপের ফ্ল্যাটভিত্তিক স্ল্যাব হিসাব কেবল অনুমান। মূল মিটারের বিল, সাধারণ এলাকার ব্যবহার, ভবনের চুক্তি, বিতরণ সংস্থার নিয়ম এবং ভাড়াটিয়ার সঙ্গে সম্মত পদ্ধতি অনুযায়ী ইউনিট ও চার্জ ভাগ করুন।
+## Privacy and storage
 
-## GitHub ও হোস্টিং
+Flat details, readings, and bill history are saved in the browser's local storage on the device being used. They do not automatically sync to other phones or computers. Keep JSON backups in a safe place.
 
-এই রিপোজিটরি GitHub-এ push করার পর **Settings → Pages → Source → GitHub Actions** বেছে নিন। অন্তর্ভুক্ত workflow `main` branch-এ push হলেই static app প্রকাশ করবে। Netlify/Vercel-এ repository-টি static site হিসেবে যুক্ত করলেও build command ছাড়াই প্রকাশ করা যাবে। তথ্য browser-এ থাকে, তাই অন্য ফোন/কম্পিউটারে স্বয়ংক্রিয়ভাবে sync হয় না; backup export/import ব্যবহার করুন। HTTPS-এ প্রকাশিত অ্যাপ ইন্টারনেট ছাড়াও খোলা যাবে এবং ফোনে ইনস্টল করা যাবে।
+## Run locally
 
-স্ল্যাবের উৎস: [BERC notices](https://berc.org.bd/pages/notices), [বাংলাদেশ গেজেট—২৯ ফেব্রুয়ারি ২০২৪](https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-wzpdcl-jhenaidah/2024/12/b429b09f72784a29b51b07d9f135640f.pdf)।
+Download or clone this repository and open `index.html` in a modern browser. To use installable PWA and offline features, serve it over HTTPS or a local web server.
+
+## Hosting
+
+This repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**. Each push to `main` will deploy the app to the live link above.
+
+The app is static and can also be hosted on Netlify, Vercel, or another static hosting provider without a build step.

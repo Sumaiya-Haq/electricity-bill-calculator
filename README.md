@@ -1,49 +1,52 @@
-> Free, mobile-friendly electricity bill calculator for flats and rental buildings in Bangladesh.
+# ⚡ All Flat Electricity Calculator
 
-## ⚡ All Flat Electricity Calculator
+A free, mobile-friendly electricity bill calculator for flats and rental buildings in Bangladesh.
 
-[Open the live calculator](https://sumaiya-haq.github.io/electricity-bill-calculator/) · [View source](https://github.com/Sumaiya-Haq/electricity-bill-calculator)
+[**Open the live calculator**](https://sumaiya-haq.github.io/electricity-bill-calculator/) · [View source on GitHub](https://github.com/Sumaiya-Haq/electricity-bill-calculator)
 
-[![Deploy to GitHub Pages](https://github.com/Sumaiya-Haq/electricity-bill-calculator/actions/workflows/pages.yml/badge.svg)](https://github.com/Sumaiya-Haq/electricity-bill-calculator/actions/workflows/pages.yml)
+The app includes **English and বাংলা** controls and a **light/dark theme**. Your choices are remembered in this browser.
 
-## Features
+## Quick start (English)
 
-- Manage multiple buildings, flats, tenants and monthly meter readings.
-- Calculate bills using a custom unit price or estimated residential slabs.
-- Add garbage fees, demand charges, meter rent, other charges and VAT.
-- View building totals, save bill history, print bills or export them as PDF.
-- Export and restore a JSON backup; install the app and use its cached shell offline after the first visit.
+1. Open the [calculator](https://sumaiya-haq.github.io/electricity-bill-calculator/). Select **বাংলা** if you prefer Bangla, or **☾ Dark / ☀ Light** to change the appearance.
+2. Choose **Add building**. Enter the building name and add or edit the flats and tenant details.
+3. Select the billing month and set the unit price or residential slab method. Add the building's garbage fee, demand charge, meter rent and VAT if they apply.
+4. For each flat, enter the **previous** and **current** meter readings. The units used and estimated bill update automatically.
+5. Select **Calculate all bills** to review the total. Use **View bill** for a flat's breakdown, **Save this month's totals** for history, or **Print / PDF** to make a copy.
+6. Select **Download backup** regularly. On another browser or device, use **Restore backup** to bring the saved buildings and history back.
 
-## ব্যবহার করুন
+## দ্রুত শুরু (বাংলা)
 
-1. [ক্যালকুলেটর খুলুন](https://sumaiya-haq.github.io/electricity-bill-calculator/)।
-2. মাস, ইউনিটের মূল্য, VAT ও অন্যান্য চার্জ নির্ধারণ করুন।
-3. ফ্ল্যাটের আগের ও বর্তমান মিটার রিডিং লিখুন।
-4. বিল হিসাব, সংরক্ষণ বা প্রিন্ট/PDF করুন।
-5. অন্য ডিভাইসে নিতে **Download backup** দিয়ে JSON কপি রাখুন।
+1. [ক্যালকুলেটরটি খুলুন](https://sumaiya-haq.github.io/electricity-bill-calculator/). বাংলা ইন্টারফেসের জন্য **বাংলা** চাপুন। রং বদলাতে **☾ Dark / ☀ Light** ব্যবহার করুন। আপনার পছন্দ এই ব্রাউজারে মনে রাখা হবে।
+2. **ভবন যোগ করুন** চাপুন। ভবনের নাম দিন, এরপর ফ্ল্যাট ও ভাড়াটিয়ার তথ্য যোগ বা সম্পাদনা করুন।
+3. বিলের মাস বাছুন এবং ইউনিট মূল্য অথবা আবাসিক স্ল্যাব ঠিক করুন। প্রযোজ্য হলে ময়লা ফি, ডিমান্ড চার্জ, মিটার ভাড়া ও ভ্যাট দিন।
+4. প্রতিটি ফ্ল্যাটের **আগের** ও **বর্তমান** মিটার রিডিং লিখুন। ব্যবহৃত ইউনিট ও আনুমানিক বিল নিজে থেকেই হিসাব হবে।
+5. **সব বিল হিসাব করুন** দিয়ে মোট দেখুন। আলাদা বিলের বিস্তারিত দেখতে **বিল দেখুন**, মাস সংরক্ষণে **এই মাসের হিসাব সংরক্ষণ করুন**, আর কপি রাখতে **প্রিন্ট / PDF** চাপুন।
+6. নিয়মিত **ব্যাকআপ ডাউনলোড** করুন। অন্য ব্রাউজার বা ডিভাইসে **ব্যাকআপ ফিরিয়ে আনুন** দিয়ে ভবন ও হিসাবের ইতিহাস ফেরত নিন।
 
-## Estimate and privacy
+## Rates and estimates
 
-Units used equal the current reading minus the previous reading. The estimate adds electricity, selected charges and VAT. Tariffs can change; confirm current rates with your electricity provider before collecting payment.
+Units used = current meter reading − previous meter reading. The app supports a custom price per unit and estimated progressive Bangladesh residential slabs. Selected fees and VAT are added to the bill. Tariffs can change, so compare the estimate with the current electricity provider bill before collecting payment.
 
-Building, tenant, reading, charge and history data stay in the browser on the device in use. There is no account or server-side sync. Download a backup before clearing browser data or moving to another device.
+## Privacy and storage
+
+Building, tenant, meter, charge and history data are stored in the current browser on the device in use. There is no account or server-side synchronization. Language and theme preferences are stored separately from bill data. Keep a JSON backup before clearing browser data or moving to a new device.
 
 ## Languages and files
 
-GitHub detects the repository's programming language proportions from its source files. This static app uses **HTML** for page content, **CSS** for layout and **JavaScript** for calculations, browser storage, backups and offline use. Python or a backend is not needed.
+GitHub detects language proportions from the source files in this repository. The static app uses **HTML** for page structure, **CSS** for responsive and light/dark themes, and **JavaScript** for calculations, browser storage, language controls, backups and offline behavior. No backend or Python service is needed.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Calculator interface, form controls and search metadata |
-| `styles.css` | Responsive layout and print formatting |
-| `app.js` | Billing calculations, VAT, history and backup |
-| `manifest.webmanifest`, `icon.svg` | Installable app metadata and icon |
-| `sw.js` | Offline cache |
-| `.github/workflows/pages.yml` | Automatic GitHub Pages deployment |
-| `robots.txt`, `sitemap.xml` | Search crawler guidance and sitemap |
+| `index.html` | Calculator, quick start guide and search metadata |
+| `styles.css` | Responsive layout, themes and print formatting |
+| `app.js` | Billing, language/theme preferences, history and backup |
+| `manifest.webmanifest`, `icon.svg` | Install metadata and app icon |
+| `sw.js` | Offline app-shell cache |
+| `.github/workflows/pages.yml` | GitHub Pages deployment |
+| `robots.txt`, `sitemap.xml` | Search crawler guidance |
 
-## Run and deploy
+## Run locally
 
-Open `index.html` for a basic preview. For install/offline features, serve the files over HTTPS. Every push to `main` deploys the static app through GitHub Actions.
+Open `index.html` for a basic preview. For install and offline features, serve the files over HTTPS or a local web server.
 
-**Live app:** https://sumaiya-haq.github.io/electricity-bill-calculator/
